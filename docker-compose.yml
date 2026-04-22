@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes: # we seperate the toml files so sync commands dont run on every code change. which is handy for hot reloading
+      - ./apps/api/src:/app/apps/api/src
+      - ./libs/common/src:/app/libs/common/src
+      - ./apps/api/pyproject.toml:/app/apps/api/pyproject.toml
+      - ./libs/common/pyproject.toml:/app/libs/common/pyproject.toml
+      - ./pyproject.toml:/app/pyproject.toml
+    command: ["/app/.venv/bin/python", "-m", "uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    environment:
+      PYTHONUNBUFFERED: 1
