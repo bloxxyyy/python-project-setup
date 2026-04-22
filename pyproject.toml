@@ -1,7 +1,20 @@
 [project]
 name = "python-playground-project"
 version = "0.1.0"
-description = "Add your description here"
+description = "Workspace root"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "api",
+    "common"
+]
+
+[tool.uv.workspace]
+members = [
+    "apps/api",
+    "libs/common"
+]
+
+[tool.uv.sources]
+api = { workspace = true }
+common = { workspace = true }
