@@ -1,0 +1,15 @@
+### Local API Endpoints
+
+@host = localhost
+@port = 8000
+@baseUrl = http://{{host}}:{{port}}
+
+# @name GetRoot
+GET {{baseUrl}}/
+Content-Type: application/json
+
+###
+
+# @name GetHealth
+GET {{baseUrl}}/health
+Content-Type: application/json
