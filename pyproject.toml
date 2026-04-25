@@ -1,3 +1,4 @@
+# pyproject.toml
 [project]
 name = "python-playground-project"
 version = "0.1.0"
@@ -18,3 +19,49 @@ members = [
 [tool.uv.sources]
 api = { workspace = true }
 common = { workspace = true }
+
+[project.optional-dependencies]
+dev = [
+    "ruff"
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+# The 'format' section remains directly under [tool.ruff]
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+# --- NEW: ALL LINTER-SPECIFIC SETTINGS GO INTO [tool.ruff.lint] ---
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes (basic code errors)
+    "C",   # complexity
+    "I",   # isort (import sorting)
+    "N",   # naming conventions
+    "D",   # pydocstyle (docstring checks)
+    "UP",  # pyupgrade (automatically upgrade syntax)
+    "B",   # flake8-bugbear (common bug patterns)
+    "A",   # flake8-builtins (shadowing built-ins)
+    "SIM", # flake8-simplify (simplifiable constructs)
+    "PTH", # flake8-use-pathlib (prefer pathlib)
+    "PERF",# perflint (performance linting)
+    "RUF"  # Ruff-specific rules
+]
+ignore = [ # specific rules to ignore globally
+    "D100", # Missing docstring in public module
+    "D104", # Missing docstring in public package
+    "D107", # Missing docstring in __init__
+]
+unfixable = ["D"] # Don't try to auto-fix docstrings
+
+[tool.ruff.lint.mccabe] # mccabe settings under lint
+max-complexity = 10
+
+[tool.ruff.lint.isort] # isort settings under lint
+known-first-party = ["api", "common"]
