@@ -22,8 +22,18 @@ common = { workspace = true }
 
 [project.optional-dependencies]
 dev = [
-    "ruff"
+    "ruff",
+    "pytest",
+    "pytest-cov",
+    "httpx"
 ]
+
+[build-system]
+requires = ["setuptools>=61.0.0"] # Explicitly declare setuptools as the build backend
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages]
+find = {} # This effectively says, "This project doesn't have source packages in its root
 
 [tool.ruff]
 line-length = 120
